@@ -964,7 +964,9 @@ def build_injection(memory_text, tree, matched_cats, task, sad_candidates=None,
     lines.append("1. 仅【专业任务】首句输出【宪法三查】;纯信息查询/简单问答按零号条款豁免,直接作答(v2.33.0);②技能树必须列出命中技能名清单(禁止只写'已读技能树')"
                  "(v2.30.0:三查仅任务开始时一次,同一任务内后续轮次无需重复;"
                  "但「有匹配必用」每轮都适用 —— 只要有相关技能必须用 Skill 工具调用)")
-    lines.append("2. 命中技能必调用;无命中声明'技能树无匹配'再走通用能力")
+    lines.append("2. 命中技能必调用;无命中声明'技能树无匹配'再走通用能力;"
+                 "命中但不在本轮会话清单时,读其 SKILL.md 按 CLI/脚本直调,"
+                 "禁止 Skill() 硬调后声称已用(v2.34.0 磁盘有≠本轮可调)")
     lines.append("3. 完成后输出【本次相关技能推荐】:本地技能不够用时去 GitHub 搜高 Star 技能推荐(链接+star+获取方式),排除已装")
     lines.append("")
     return "\n".join(lines)
